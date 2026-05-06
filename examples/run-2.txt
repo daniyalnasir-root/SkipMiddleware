@@ -1,0 +1,49 @@
+# Same probe, but with --emit json to keep a machine-readable artifact
+# alongside the actionable curls.
+$ ./skipmiddleware --file urls.txt --emit json
+
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/users"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/billing"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/settings"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/keys"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/audit"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/reports"
+curl -i -H 'x-middleware-subrequest: middleware' "http://127.0.0.1:8765/admin/exports"
+
+# probed=10 confirmed=8 skipped=2
+# written: skipmiddleware-results.json
+
+# the JSON file (head):
+[
+  {
+    "url": "http://127.0.0.1:8765/admin",
+    "confirmed": true,
+    "header_value": "middleware",
+    "header_label": "single",
+    "baseline_status": 403,
+    "bypass_status": 200,
+    "bypass_body_length": 39,
+    "curl": "curl -i -H 'x-middleware-subrequest: middleware' \"http://127.0.0.1:8765/admin\""
+  },
+  {
+    "url": "http://127.0.0.1:8765/admin/users",
+    "confirmed": true,
+    "header_value": "middleware",
+    "header_label": "single",
+    "baseline_status": 403,
+    "bypass_status": 200,
+    "bypass_body_length": 39,
+    "curl": "curl -i -H 'x-middleware-subrequest: middleware' \"http://127.0.0.1:8765/admin/users\""
+  },
+  {
+    "url": "http://127.0.0.1:8765/admin/billing",
+    "confirmed": true,
+    "header_value": "middleware",
+    "header_label": "single",
+    "baseline_status": 403,
+    "bypass_status": 200,
+    "bypass_body_length": 39,
+    "curl": "curl -i -H 'x-middleware-subrequest: middleware' \"http://127.0.0.1:8765/admin/billing\""
+  },
+  {
